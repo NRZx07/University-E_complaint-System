@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -13,31 +14,31 @@ import aiRoutes from "./routes/aiRoutes.js";
 
 const app = express();
 
-/* ✅ Middlewares */
+/* Middlewares */
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-/* ✅ CORS */
+/* CORS */
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://university-e-complaint-system.vercel.app",
+  "https://university-e-complaint-system-8qwy0cfg6.vercel.app",
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://university-e-complaint-system-8qwy0cfg6.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
-/* ✅ preflight for Express v5 */
-app.options(/.*/, cors());
-
-/* ✅ Static file serving */
+/* Static file serving */
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
-/* ✅ Routes */
+/* Routes */
 app.use("/api/auth", authRoutes);
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/test", testRoutes);

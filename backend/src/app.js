@@ -24,6 +24,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://university-e-complaint-system.vercel.app",
   "https://university-e-complaint-system-8qwy0cfg6.vercel.app",
+  "https://university-e-complaint-system-akprpxif7.vercel.app",
 ];
 
 app.use(
